@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#ffffff">
+    <meta name="description" content="A quiet, logarithmic view of subjective time and life.">
+    <title>In Proportion</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300..800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+  </head>
+  <body>
+    <main class="life" id="life">
+      <audio id="background-audio" src="assets/children-playing.oga" loop preload="none"></audio>
+
+      <svg class="liquid" viewBox="0 0 1000 1000" preserveAspectRatio="none" aria-hidden="true">
+        <path id="liquid-fill"></path>
+      </svg>
+
+      <section class="reading" aria-live="polite" aria-label="Selected age">
+        <p class="age-readout">
+          <output id="age-preview" class="age-preview" aria-label="Age in years">0</output>
+        </p>
+      </section>
+
+      <svg class="life-clock" viewBox="0 0 600 600" aria-hidden="true">
+        <g id="clock-marks"></g>
+        <path id="clock-hand" class="clock-hand" d=""></path>
+      </svg>
+
+      <label class="visually-hidden" for="age">Age in years</label>
+      <input id="age" class="visually-hidden age-slider" type="range" min="0" max="80" step="0.1" value="0">
+    </main>
+  </body>
+</html>

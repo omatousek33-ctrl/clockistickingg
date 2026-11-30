@@ -1,0 +1,149 @@
+:root {
+  color-scheme: light;
+  font-family: "DM Sans", sans-serif;
+  font-optical-sizing: auto;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background: #fff;
+  color: var(--ink);
+  --ink: #fff;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  display: grid;
+  min-height: 100vh;
+  min-height: 100svh;
+  margin: 0;
+  place-items: center;
+  background: #fff;
+}
+
+.life {
+  position: relative;
+  width: min(100vw, 100vh);
+  height: min(100vw, 100vh);
+  width: min(100vw, 100svh);
+  height: min(100vw, 100svh);
+  aspect-ratio: 1;
+  overflow: hidden;
+  isolation: isolate;
+  container-type: inline-size;
+  color: #fff;
+  background: #fff;
+}
+
+.liquid {
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+#liquid-fill {
+  fill: #000;
+}
+
+.life-clock {
+  position: absolute;
+  z-index: 1;
+  top: 50%;
+  left: 50%;
+  width: min(78%, 620px);
+  aspect-ratio: 1;
+  overflow: visible;
+  transform: translate(-50%, -50%);
+  pointer-events: auto;
+  touch-action: none;
+  user-select: none;
+  cursor: grab;
+  mix-blend-mode: difference;
+  opacity: var(--ui-opacity, 1);
+  transition: opacity 160ms ease-out;
+}
+
+.life-clock.is-dragging {
+  cursor: grabbing;
+}
+
+#clock-marks {
+  pointer-events: none;
+}
+
+.clock-mark {
+  opacity: 1;
+  transition: opacity 380ms ease-out;
+}
+
+.clock-mark.is-passed {
+  opacity: 0;
+}
+
+.clock-label {
+  fill: var(--ink);
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.clock-hand {
+  fill: var(--ink);
+  stroke: transparent;
+  stroke-width: 32;
+  pointer-events: all;
+}
+
+.reading {
+  position: absolute;
+  z-index: 2;
+  top: 50%;
+  left: 50%;
+  max-width: 90%;
+  transform: translate(-50%, -50%);
+  text-align: center;
+  mix-blend-mode: difference;
+  opacity: var(--ui-opacity, 1);
+  transition: opacity 160ms ease-out;
+}
+
+.age-readout {
+  margin: 0;
+  font-size: clamp(34px, 10.5vmin, 80px);
+  font-size: clamp(34px, 10.5cqw, 80px);
+  font-weight: var(--age-weight, 360);
+  letter-spacing: -0.045em;
+  line-height: 1;
+  transition: font-weight 140ms ease-out;
+}
+
+.age-preview {
+  display: block;
+}
+
+
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  clip-path: inset(50%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+  }
+
+}
+
