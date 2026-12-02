@@ -3,33 +3,53 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#ffffff">
+    <meta name="theme-color" content="#0b0c10">
     <meta name="description" content="A quiet, logarithmic view of subjective time and life.">
     <title>In Proportion</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300..800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="style.css">
-    <script src="script.js" defer></script>
+    <link rel="stylesheet" href="style.css?v=directed-impact">
+    <script src="script.js?v=directed-impact" defer></script>
   </head>
   <body>
+    <div id="opening-screen" class="opening-screen">
+      <svg class="eye-pictogram" viewBox="0 0 120 80" role="img" aria-label="Blinking eye">
+        <g>
+          <path class="eye-outline" d="M8 40C20 20 39 10 60 10s40 10 52 30C100 60 81 70 60 70S20 60 8 40Z"></path>
+          <circle class="eye-iris" cx="60" cy="40" r="11"></circle>
+        </g>
+      </svg>
+    </div>
+
+    <svg class="liquid" viewBox="0 0 1000 1000" preserveAspectRatio="none" aria-hidden="true">
+      <path id="liquid-fill"></path>
+    </svg>
+
     <main class="life" id="life">
       <audio id="background-audio" src="assets/children-playing.oga" loop preload="none"></audio>
 
-      <svg class="liquid" viewBox="0 0 1000 1000" preserveAspectRatio="none" aria-hidden="true">
-        <path id="liquid-fill"></path>
-      </svg>
-
       <section class="reading" aria-live="polite" aria-label="Selected age">
         <p class="age-readout">
-          <output id="age-preview" class="age-preview" aria-label="Age in years">0</output>
+          <output id="age-preview" class="age-preview" aria-label="Reading age" aria-busy="true"></output>
         </p>
       </section>
 
+      <output id="clock-progress" class="clock-progress" aria-label="Time lived">0%</output>
+
       <svg class="life-clock" viewBox="0 0 600 600" aria-hidden="true">
-        <g id="clock-marks"></g>
+        <g class="clock-milestones">
+          <rect class="clock-milestone" data-progress="0" x="296" y="75" width="8" height="8"></rect>
+          <rect class="clock-milestone" data-progress="0.25" x="517" y="296" width="8" height="8"></rect>
+          <rect class="clock-milestone" data-progress="0.5" x="296" y="517" width="8" height="8"></rect>
+          <rect class="clock-milestone" data-progress="0.75" x="75" y="296" width="8" height="8"></rect>
+          <rect class="clock-milestone" data-progress="1" x="296" y="75" width="8" height="8"></rect>
+        </g>
+        <path id="clock-trail"></path>
         <path id="clock-hand" class="clock-hand" d=""></path>
       </svg>
+
+      <video id="blink-camera" class="visually-hidden" autoplay muted playsinline aria-hidden="true"></video>
 
       <label class="visually-hidden" for="age">Age in years</label>
       <input id="age" class="visually-hidden age-slider" type="range" min="0" max="80" step="0.1" value="0">
